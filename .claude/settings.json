@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true,
+    "ponytail@ponytail": false,
+    "taste-skill@taste-skill": false
+  }
+}

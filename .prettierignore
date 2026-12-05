@@ -1,0 +1,6 @@
+node_modules
+.expo
+ios
+android
+src/db/migrations/meta
+package-lock.json
