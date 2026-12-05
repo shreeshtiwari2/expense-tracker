@@ -67,11 +67,27 @@ additionally allow Metro on localhost and private LAN addresses.
 Limit: native SDKs that do their own networking (Google Sign-In in Phase 6) bypass JS and are
 audited per library instead.
 
-### D-009 Rule-pack host not chosen yet (Open)
+### D-009 Rule packs are served from GitHub Pages under a dedicated org
 
-PRD section 7 says "static CDN or GitHub Releases, signed files". The allowlist currently holds
-only Google OAuth and Gmail hosts. The exact rule-pack host is added in Phase 4. **Your call:**
-GitHub Releases (`objects.githubusercontent.com` plus a redirect host) or your own static domain.
+PRD section 7 says "static CDN or GitHub Releases, signed files". Chosen: GitHub Pages on the free
+GitHub organisation `rulepack-cdn`, created only for this app, so the allowlist gets one host,
+`rulepack-cdn.github.io`.
+
+- Not GitHub Releases: downloads redirect to a second GitHub-owned host that GitHub has renamed
+  before. Installed apps would stop getting updates without any visible error.
+- Not a personal account: the hostname is fixed in every shipped build, so it should not depend
+  on a personal username that could be renamed. An org can also add maintainers later.
+- Not a custom domain: none is available. If one is bought later, it becomes a new host in a new
+  release, and the Pages host stays allowed until old builds age out.
+- The host does not need to be trusted. Packs are signed and the app holds only the public key,
+  so the host can at worst withhold updates, never forge rules. It does see users' IPs, which is
+  one reason update checks should be infrequent (decided in Phase 4).
+
+- The name is deliberately neutral. HTTPS hides paths but not the hostname (DNS and TLS SNI), so
+  a name like `expense-tracker-rules` would tell any network operator the user has a finance app.
+
+The org was registered on 2026-12-05 and the host is in `src/security/networkPolicy.ts`. The
+Pages repo, signing key and pack format are Phase 4.
 
 ### D-010 A device screen lock is required
 

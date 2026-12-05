@@ -7,8 +7,8 @@ export const ALLOWED_HOSTS: readonly string[] = [
   'oauth2.googleapis.com',
   'openidconnect.googleapis.com',
   'gmail.googleapis.com',
-  // Rule-pack host is not chosen yet (PRD 7: static CDN or GitHub Releases). Add the exact
-  // host here in Phase 4. See DECISIONS.md D-009.
+  // Signed rule packs, GitHub Pages on a dedicated org. See DECISIONS.md D-009.
+  'rulepack-cdn.github.io',
 ];
 
 const DEV_HOST =
